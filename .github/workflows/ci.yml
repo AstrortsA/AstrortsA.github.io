@@ -1,15 +1,39 @@
-name: ci
+name: Publish academic homepage
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: academic-homepage
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
         with:
-          python-version: 3.x
-      - run: pip install mkdocs-material
-      - run: mkdocs gh-deploy --force
+          persist-credentials: false
+      - name: Build both languages and check links
+        run: |
+          bash scripts/hugo.sh --minify --panicOnWarning
+          python3 scripts/check.py
+          touch public/.nojekyll
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: _published
+      - name: Update the existing Pages branch
+        run: |
+          rsync -a --delete --exclude='/.git/' public/ _published/
+          cd _published
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish homepage from $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi

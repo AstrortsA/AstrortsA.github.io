@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="index">
+  <h1 class="rule">{{ .Title }}</h1>
+  {{ .Content }}
+  {{ partial "projects.html" .RegularPages.ByWeight }}
+</section>
+{{ end }}

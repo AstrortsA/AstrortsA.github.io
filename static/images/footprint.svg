@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" fill="none" role="img">
+  <title>Illustrative lateral profile and radio footprint</title>
+  <desc>Idealised radial profile of radio emission and the corresponding elongated footprint of an inclined air shower. No event data are plotted.</desc>
+  <defs>
+    <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#45a3ed" stop-opacity=".55"/><stop offset="1" stop-color="#c7e9fa" stop-opacity=".5"/>
+    </linearGradient>
+    <radialGradient id="ring">
+      <stop stop-color="#88d9ec"/><stop offset=".28" stop-color="#50b7d8"/>
+      <stop offset=".43" stop-color="#217dc4"/><stop offset=".51" stop-color="#213c96"/>
+      <stop offset=".56" stop-color="#192761"/><stop offset=".62" stop-color="#39479c"/>
+      <stop offset=".72" stop-color="#6bc2dc"/><stop offset=".9" stop-color="#c7edef"/>
+      <stop offset="1" stop-color="#f5fafb"/>
+    </radialGradient>
+    <clipPath id="plot"><path d="M406 14h300v270H406z"/></clipPath>
+    <g id="array" stroke="#fcfaff" stroke-width="2.1" fill="#872967">
+      <circle r="5"/><circle cx="50" r="5"/><circle cx="100" r="5"/>
+      <circle cx="150" r="5"/><circle cx="200" r="5"/><circle cx="250" r="5"/>
+    </g>
+  </defs>
+  <path stroke="#dce2e8" stroke-width="1.2" d="M53 14H348V284M53 68H348M53 122H348M53 176H348M53 230H348M112 14V284M171 14V284M230 14V284M289 14V284"/>
+  <path fill="url(#area)" d="M53 214C83 205 100 157 119 105S147 21 165 39C193 67 201 188 240 239S318 278 348 282V284H53Z"/>
+  <path stroke="#1568b2" stroke-width="4.2" d="M53 214C83 205 100 157 119 105S147 21 165 39C193 67 201 188 240 239S318 278 348 282"/>
+  <path stroke="#343d50" stroke-width="2" d="M53 14V284H348"/>
+  <g clip-path="url(#plot)">
+    <path fill="#f5fafb" d="M406 14h300v270H406z"/>
+    <ellipse cx="556" cy="149" rx="155" ry="351" transform="rotate(14 556 149)" fill="url(#ring)"/>
+    <g transform="translate(431 39)"><use href="#array"/><use href="#array" y="55"/><use href="#array" y="110"/><use href="#array" y="165"/><use href="#array" y="220"/></g>
+    <path d="M556 138l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="white" stroke="#182745" stroke-width="1.6"/>
+  </g>
+  <path d="M406 14h300v270H406z" stroke="#546071" stroke-width="1.5"/>
+  <g fill="#263043" font-size="19" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="200" y="317">Distance from shower axis</text>
+    <text transform="translate(27 150) rotate(-90)">Energy fluence</text>
+    <text x="556" y="317">Easting</text>
+    <text transform="translate(390 150) rotate(-90)">Northing</text>
+  </g>
+</svg>

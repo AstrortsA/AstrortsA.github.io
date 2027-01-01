@@ -1,0 +1,14 @@
+{{ $zh := eq .Lang "zh" }}
+{{ $pdf := printf "files/cv-%s.pdf" .Lang }}
+{{ $hasPDF := fileExists (printf "static/%s" $pdf) }}
+<div class="contacts">
+  {{ with site.Data.profile.email }}
+  <a href="mailto:{{ . }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>{{ if $.IsHome }}{{ cond $zh "邮箱" "Email" }}{{ else }}{{ . }}{{ end }}</a>
+  {{ end }}
+  {{ with site.Data.profile.github }}
+  <a href="{{ . }}"><svg viewBox="0 0 24 24" aria-hidden="true" class="github"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.96.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.28-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.15 11.15 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.21c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a>
+  {{ end }}
+  {{ if or .IsHome $hasPDF }}
+  <a href="{{ if $hasPDF }}/{{ $pdf }}{{ else }}{{ (site.GetPage "/cv").RelPermalink }}{{ end }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>{{ cond $zh "个人简历" "CV" }}{{ if $hasPDF }} (PDF){{ end }}</a>
+  {{ end }}
+</div>

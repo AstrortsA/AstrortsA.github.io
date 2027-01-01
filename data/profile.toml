@@ -1,0 +1,7 @@
+# 以下内容都会进入公开仓库，请只填写愿意公开的信息。
+english = "Chengyi Tang"
+chinese = "汤承毅"
+github = "https://github.com/AstrortsA"
+email = ""
+# 可选，填 static/images/ 中的照片文件名，如 portrait.jpg。留空显示天文台插画。
+portrait = ""

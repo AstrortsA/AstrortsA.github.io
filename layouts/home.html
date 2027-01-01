@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
+<section class="intro">
+  <div>
+    {{ partial "name.html" . }}
+    <div class="affiliation">{{ .Params.role }}<br>{{ .Params.school }}</div>
+    <div class="bio">{{ .Content }}</div>
+    {{ partial "contact.html" . }}
+  </div>
+  {{ with site.Data.profile.portrait }}
+    {{ if not (fileExists (printf "static/images/%s" .)) }}{{ errorf "Missing portrait: static/images/%s" . }}{{ end }}
+    <img class="portrait" src="/images/{{ . }}" alt="{{ site.Title }}" fetchpriority="high">
+  {{ else }}
+    <img class="portrait observatory" src="/images/observatory.jpg" width="900" height="900" fetchpriority="high" alt="{{ cond $zh "天文台与星图插画" "Illustration of an observatory beneath a star chart" }}">
+  {{ end }}
+</section>
+<section aria-labelledby="research">
+  <h2 class="rule" id="research">{{ .Params.selected }}</h2>
+  {{ $projects := where (where site.RegularPages "Section" "research") "Params.featured" true }}
+  {{ partial "projects.html" $projects.ByWeight }}
+</section>
+{{ end }}

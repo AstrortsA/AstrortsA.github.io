@@ -1,0 +1,12 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+{{ range . }}
+  <article class="entry">
+    {{ if .Params.image }}{{ partial "figure.html" . }}{{ end }}
+    <div class="entry-copy">
+      <div class="label">{{ .Params.context }}</div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Description }}</p>
+      <a class="more" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">{{ cond $zh "查看项目" "View project" }} <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+{{ end }}

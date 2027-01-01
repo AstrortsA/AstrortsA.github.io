@@ -1,0 +1,6 @@
+{{ $src := .Params.image }}
+{{ if not (fileExists (printf "static/images/%s" $src)) }}{{ errorf "Missing research image: %s" $src }}{{ end }}
+<figure class="project-image{{ if .Params.photo }} photo{{ end }}">
+  <img src="/images/{{ $src }}" alt="{{ .Params.alt }}" {{ if .Params.photo }}loading="lazy"{{ end }}>
+  {{ with .Params.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

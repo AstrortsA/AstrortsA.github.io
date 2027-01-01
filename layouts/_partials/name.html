@@ -1,0 +1,3 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- $p := site.Data.profile -}}
+<h1 class="name">{{ cond $zh $p.chinese $p.english }} <span lang="{{ cond $zh "en" "zh-CN" }}">{{ cond $zh $p.english $p.chinese }}</span></h1>

@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
+<article class="article">
+  <a class="back" href="{{ .Parent.RelPermalink }}">← {{ cond $zh "科研项目" "Research" }}</a>
+  <header>
+    <p class="label">{{ .Params.context }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+  </header>
+  {{ if .Params.image }}{{ partial "figure.html" . }}{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ with .Params.report }}
+    {{ if not (fileExists (printf "static/files/%s" .)) }}{{ errorf "Missing PDF: %s" . }}{{ end }}
+    <a class="more" href="/files/{{ . }}">{{ cond $zh "科研报告" "Research report" }} (PDF) ↓</a>
+  {{ end }}
+  <nav class="related" aria-label="{{ cond $zh "其他项目" "Other projects" }}">
+    {{ range where .Parent.RegularPages.ByWeight "RelPermalink" "ne" .RelPermalink }}
+    <a href="{{ .RelPermalink }}">{{ .Title }} →</a>
+    {{ end }}
+  </nav>
+</article>
+{{ end }}

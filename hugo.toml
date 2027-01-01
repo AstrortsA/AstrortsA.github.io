@@ -1,0 +1,26 @@
+baseURL = "https://astrortsa.github.io/"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[languages.en]
+  title = "Chengyi Tang"
+  languageCode = "en"
+  languageName = "English"
+  weight = 1
+[languages.zh]
+  title = "汤承毅"
+  languageCode = "zh-CN"
+  languageName = "中文"
+  hasCJKLanguage = true
+  weight = 2
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+    inline = [['$', '$']]
+
+[markup.goldmark.renderer]
+  unsafe = false
