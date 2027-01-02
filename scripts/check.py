@@ -1,11 +1,16 @@
 """Check the built homepage and all local navigation before publishing."""
+import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 root = Path(__file__).resolve().parents[1] / "public"
-origin = "https://astrortsa.github.io"
+with (root.parent / "hugo.toml").open("rb") as config:
+    origin = tomllib.load(config)["baseURL"].rstrip("/")
 errors = []
+cname = root / "CNAME"
+if not cname.is_file() or cname.read_text(encoding="ascii").strip() != urlsplit(origin).hostname:
+    errors.append("Check static/CNAME and baseURL in hugo.toml before publishing")
 
 
 class Links(HTMLParser):

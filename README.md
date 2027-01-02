@@ -1,6 +1,6 @@
 # Chengyi Tang · 汤承毅
 
-[English](https://astrortsa.github.io/) · [中文](https://astrortsa.github.io/zh/) · [发布进度](https://github.com/AstrortsA/AstrortsA.github.io/actions)
+[English](https://chytang.cn/) · [中文](https://chytang.cn/zh/) · [发布进度](https://github.com/AstrortsA/AstrortsA.github.io/actions)
 
 本站用 Hugo 将两套 Markdown 内容生成静态页面。默认首页为英文，点右上角的「中文 / EN」可以切换到当前页面的另一语言版本。
 

@@ -1,4 +1,4 @@
-baseURL = "https://astrortsa.github.io/"
+baseURL = "https://chytang.cn/"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 disableKinds = ["taxonomy", "term", "RSS"]
